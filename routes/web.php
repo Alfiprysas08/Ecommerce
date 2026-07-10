@@ -24,8 +24,6 @@ Route::resource('cart', CartController::class);
 // Route checkout
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 
-// Route pemesanan
-Route::post('make-order', [OrderController::class, 'store'])->name('make.order');
 Route::get('order/{order_number}', [OrderController::class, 'show'])->name('order.show');
 
 // Route halaman produk
@@ -60,6 +58,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
 // Route yang hanya dapat diakses setelah login
 Route::middleware('auth')->group(function () {
+
+    // Membuat pesanan
+    Route::post('make-order', [OrderController::class, 'store'])->name('make.order');
+
+    // Transaksi berhasil
+    Route::get('/order-success/{order_number}', [OrderController::class, 'success'])->name('order.success');
 
     // Riwayat pesanan
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');

@@ -64,8 +64,18 @@ class OrderController extends Controller
         // Mengosongkan keranjang setelah checkout
         Cart::where('user_id', Auth::id())->delete();
 
-        return redirect()->route('order.show', $order->order_number)
+        return redirect()->route('order.success', $order->order_number)
             ->with('success', 'Order placed successfully.');
+    }
+
+    // Menampilkan halaman transaksi berhasil
+    public function success(string $order_number)
+    {
+        $order = Order::where('order_number', $order_number)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        return view('order.success', compact('order'));
     }
 
     // Menampilkan detail pesanan
