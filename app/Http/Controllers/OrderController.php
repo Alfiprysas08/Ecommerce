@@ -83,7 +83,10 @@ class OrderController extends Controller
     {
         // Mengambil data pesanan beserta item produk
         $order = Order::where('order_number', $order_number)
-            ->with('items.product')
+            ->when(Auth::user()->role !== 'admin', function ($query) {
+                $query->where('user_id', Auth::id());
+            })
+            ->with(['user', 'items.product'])
             ->firstOrFail();
 
         return view('order.show', compact('order'));

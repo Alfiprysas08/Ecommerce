@@ -24,8 +24,6 @@ Route::resource('cart', CartController::class);
 // Route checkout
 Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
 
-Route::get('order/{order_number}', [OrderController::class, 'show'])->name('order.show');
-
 // Route halaman produk
 Route::get('/products', function () {
     return view('product');
@@ -67,6 +65,7 @@ Route::middleware('auth')->group(function () {
 
     // Riwayat pesanan
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/order/{order_number}', [OrderController::class, 'show'])->name('order.show');
 
     // Pengelolaan profil pengguna
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
